@@ -66,7 +66,7 @@ class OnboardingScreen extends StatelessWidget {
                         count: onBoardInfo.length,
                         effect: WormEffect(
                           dotColor: metal,
-                          activeDotColor: orange,
+                          activeDotColor: Colors.orange,
                           dotHeight: 10.0,
                           dotWidth: 10.0,
                         ),
@@ -85,7 +85,7 @@ class OnboardingScreen extends StatelessWidget {
                               'SKIP',
                               style: TextStyle(
                                 fontSize: 14.0,
-                                color: orange,
+                                color: Colors.orange,
                               ),
                             ),
                           ),
@@ -104,7 +104,7 @@ class OnboardingScreen extends StatelessWidget {
                                 );
                               }
                             },
-                            color: orange,
+                            color: Colors.orange,
                             shape: OnBoardingCubit.get(context).isLastPage
                                 ? RoundedRectangleBorder(
                                     borderRadius:

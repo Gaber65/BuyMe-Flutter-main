@@ -1,10 +1,11 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shop_app/modules/login_model.dart';
 import 'package:shop_app/shared/cubits/login_cubit/login_states.dart';
 import 'package:shop_app/shared/network/end_points.dart';
 import 'package:shop_app/shared/network/remote/dio.dart';
+
+import '../../../models/login_model.dart';
 
 class LoginCubit extends Cubit<LoginStates>
 {

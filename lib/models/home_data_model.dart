@@ -49,6 +49,7 @@ class Product
   late String name;
   late bool inFavorites;
   late bool inCart;
+  late String description;
 
   Product.fromJson(Map<String, dynamic> json)
   {
@@ -60,6 +61,7 @@ class Product
     name = json['name'];
     inFavorites = json['in_favorites'];
     inCart = json['in_cart'];
+    description = json['description'];
   }
 
   Product.fromJsonFav(Map<String, dynamic> json)
@@ -70,5 +72,16 @@ class Product
     discount = json['discount'];
     image = json['image'];
     name = json['name'];
+    description = json['description'];
+  }
+  Product.fromJsonCart(Map<String, dynamic> json)
+  {
+    id = json['id'];
+    price = json['price'];
+    oldPrice = json['old_price'];
+    discount = json['discount'];
+    image = json['image'];
+    name = json['name'];
+    description = json['description'];
   }
 }

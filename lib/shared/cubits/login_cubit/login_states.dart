@@ -1,4 +1,5 @@
-import '../../../modules/login_model.dart';
+
+import '../../../models/login_model.dart';
 
 abstract class LoginStates {}
 

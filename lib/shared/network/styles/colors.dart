@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hexcolor/hexcolor.dart';
 
-Color orange = HexColor('F13E17');
+Color teal = const Color(0xFF0C9869);
 Color blue = HexColor('0E71EF');
 Color skin = HexColor('CEBBAC');
 Color black = HexColor('2E2E2D');

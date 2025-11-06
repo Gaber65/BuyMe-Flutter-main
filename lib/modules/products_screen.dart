@@ -226,7 +226,7 @@ class ProductsScreen extends StatelessWidget {
                       product.inFavorites
                           ? Icons.favorite
                           : Icons.favorite_outline,
-                      color: product.inFavorites ? orange : skin,
+                      color: product.inFavorites ? Colors.orange : skin,
                       size: 19.0,
                     ),
                   ),
@@ -257,7 +257,7 @@ class ProductsScreen extends StatelessWidget {
                         product.price.round().toString() + ' EGP',
                         style: TextStyle(
                           fontSize: 15.0,
-                          color: orange,
+                          color: Colors.orange,
                         ),
                       ),
                       SizedBox(
@@ -309,7 +309,7 @@ class ProductsScreen extends StatelessWidget {
               ),
               Container(
                 width: double.infinity,
-                color: orange.withOpacity(.8),
+                color: Colors.orange.withOpacity(.8),
                 padding: EdgeInsets.symmetric(horizontal: 5.0),
                 child: Text(
                   category.name,

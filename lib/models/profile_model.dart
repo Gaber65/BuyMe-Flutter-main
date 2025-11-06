@@ -1,4 +1,4 @@
-import '../modules/login_model.dart';
+import 'login_model.dart';
 
 class ProfileModel
 {

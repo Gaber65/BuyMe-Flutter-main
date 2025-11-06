@@ -1,7 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:motion_toast/motion_toast.dart';
 import 'package:shop_app/shared/cubits/home_cubit/home_cubit.dart';
@@ -45,49 +46,49 @@ Widget defaultTFF({
         maxLines: 1,
         style: TextStyle(
           color: cubit.isDark? Colors.white : Colors.black,
-          fontSize: 16.0,
+          fontSize: 16.0.sp,
         ),
         decoration: InputDecoration(
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20.0),
+            borderRadius: BorderRadius.circular(20.0.sp),
             borderSide: BorderSide(style: BorderStyle.none),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20.0),
+            borderRadius: BorderRadius.circular(20.0.sp),
             borderSide: BorderSide(style: BorderStyle.none),
           ),
           errorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20.0),
+            borderRadius: BorderRadius.circular(20.0.sp),
             borderSide: BorderSide(style: BorderStyle.none),
           ),
           focusedErrorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20.0),
+            borderRadius: BorderRadius.circular(20.0.sp),
             borderSide: BorderSide(style: BorderStyle.none),),
           hintText: text,
           hintStyle: TextStyle(
               color: metal,
-              fontSize: 16.0
+              fontSize: 16.0.sp
           ),
           filled: true,
           fillColor: cubit.isDark? asmarFate7 : offWhite,
           prefixIcon: Padding(
-            padding: EdgeInsets.only(left: 5.0 ,right: 5.0),
+            padding: EdgeInsets.only(left: 5.0.w, right: 5.0.w),
             child: Icon(
               prefixIcon,
               color: cubit.isDark? skin : Colors.black54,
-              size: 24.0,
+              size: 24.0.sp,
             ),
           ),
           suffixIcon: Padding(
-            padding: EdgeInsets.only(right: 5.0),
+            padding: EdgeInsets.only(right: 5.0.w,),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(25.0),
+              borderRadius: BorderRadius.circular(25.0.sp),
               child: Material(
                 color: Colors.transparent,
                 child: IconButton(
                   padding: EdgeInsets.all(0.0),
                   onPressed: onPressedSuffix,
-                  icon: Icon(suffixIcon, size: 22.0,),
+                  icon: Icon(suffixIcon, size: 22.0.sp,),
                   color: cubit.isDark? skin : Colors.black54,
                 ),
               ),
@@ -104,7 +105,7 @@ Widget login(context) => Text(
   'Login',
   style: TextStyle(
     color: HomeCubit.get(context).isDark ? Colors.white : Colors.black,
-    fontSize: 36.0,
+    fontSize: 36.0.sp,
     fontWeight: FontWeight.w700,
   ),
 );
@@ -113,20 +114,22 @@ Widget askToCreate(context) => Text(
   "Don't have an account?",
   style: TextStyle(
     color: HomeCubit.get(context).isDark ? skin : Colors.black,
-    fontSize: 14.0
+    fontSize: 14.0.sp
   ),
 );
 
 Widget defaultButton({
   required Function() onPressed,
   Widget? child,
+  double? minWidth,
 }) => MaterialButton(
   onPressed: onPressed,
   highlightColor: Colors.orange,
+  minWidth: minWidth,
   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.0)),
-  padding: EdgeInsets.symmetric(horizontal: 15.0, vertical: 7.5),
+  padding: EdgeInsets.symmetric(horizontal: 15.0.w, vertical: 7.5.h,),
   child: child,
-  color: orange,
+  color: teal,
 );
 
 void defaultToast({
@@ -141,7 +144,7 @@ void defaultToast({
       message,
       style: TextStyle(
         color: Colors.black,
-        fontSize: 16.0,
+        fontSize: 16.0.sp,
       ),
     ),
     primaryColor: HexColor('DEDEDE'),
@@ -153,21 +156,21 @@ void defaultToast({
     secondaryColor: iconColor,
     enableAnimation: false,
     constraints: BoxConstraints(),
-    padding: EdgeInsets.all(20.0),
+    padding: EdgeInsets.all(20.0.sp),
     ).show(context);
   }
 
 Widget logo = Row(
   children: [
     Icon(
-      Icons.shopping_bag,
-      color: orange,
-      size: 28.0,
+      Icons.shopping_bag_outlined,
+      size: 28.0.sp,
+      color: Colors.white,
     ),
     Text(
-      'BuyMe',
+      'G2H',
       style: TextStyle(
-        fontSize: 24.0,
+        fontSize: 24.0.sp,
         fontWeight: FontWeight.w500
       ),
     ),
@@ -175,10 +178,49 @@ Widget logo = Row(
 );
 
 Widget loading = SizedBox(
-  width: 35.0,
-  height: 35.0,
+  width: 35.0.sp,
+  height: 35.0.sp,
 
   child: CircularProgressIndicator(
-    color: orange,
+    color: teal,
   ),
 );
+
+
+TextStyle textTheme({
+  double fontSize = 16.0,
+  Color color = Colors.black87,
+  FontWeight fontWeight = FontWeight.normal,
+}) {
+  return GoogleFonts.eduNswActFoundation(
+    fontSize: fontSize,
+    color: color,
+    fontWeight: fontWeight,
+
+  );
+}
+
+AppBar buildCustomAppBar({
+  context,
+  required String text,
+  Function()? function,
+  IconData icon = Icons.arrow_back_ios_rounded,
+  bool centerTitle =true,
+  Color backgroundColor= Colors.white,
+  Color foregroundColor= Colors.black,
+}) {
+  return AppBar(
+    backgroundColor: backgroundColor,
+    foregroundColor:foregroundColor,
+    elevation: 0,
+    leading: IconButton(
+      onPressed: function,
+      icon: Icon(icon),
+    ),
+    centerTitle: centerTitle,
+    title: Text(
+      text,
+      style: textTheme(fontSize: 22,color: foregroundColor),
+    ),
+  );
+}

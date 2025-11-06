@@ -1,20 +1,18 @@
 import 'package:dio/dio.dart';
 
-class DioHelper
-{
+class DioHelper {
   static late Dio dio;
 
-  static init()
-  {
+  static init() {
     dio = Dio(
       BaseOptions(
         baseUrl: "https://student.valuxapps.com/api/",
         receiveDataWhenStatusError: true,
         headers: {
           "Content-Type": "application/json",
-          "lang" : 'en',
-        }
-        )
+          "lang": 'en',
+        },
+      ),
     );
   }
 
@@ -23,15 +21,16 @@ class DioHelper
     required Map<String, dynamic> data,
     String lang = 'en',
     String? token,
-}) async
-  {
+  }) async {
     //adding to header map
     //note if it's assignment not add that will cause bad response!
     //so use addAll method if you're trying to add a header.
-    dio.options.headers.addAll({
-      'lang' : lang,
-      'Authorization' : token,
-    });
+    dio.options.headers.addAll(
+      {
+        'lang': lang,
+        'Authorization': token,
+      },
+    );
 
     return await dio.post(
       method,
@@ -39,14 +38,12 @@ class DioHelper
     );
   }
 
-  static Future<Response> getData({
-    required String method,
-    Map<String, dynamic>? query,
-    String? token,
-    String lang = 'en'
-}) async
-  {
-    dio.options.headers.addAll({'Authorization' : token, 'lang' : lang});
+  static Future<Response> getData(
+      {required String method,
+      Map<String, dynamic>? query,
+      String? token,
+      String lang = 'en'}) async {
+    dio.options.headers.addAll({'Authorization': token, 'lang': lang});
     return await dio.get(method, queryParameters: query);
   }
 
@@ -55,11 +52,10 @@ class DioHelper
     required Map<String, dynamic> data,
     String lang = 'en',
     String? token,
-  }) async
-  {
+  }) async {
     dio.options.headers.addAll({
-      'lang' : lang,
-      'Authorization' : token,
+      'lang': lang,
+      'Authorization': token,
     });
 
     return await dio.put(
@@ -67,5 +63,4 @@ class DioHelper
       data: data,
     );
   }
-
 }

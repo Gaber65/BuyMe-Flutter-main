@@ -1,5 +1,6 @@
+import 'package:shop_app/models/cart_model.dart';
 import 'package:shop_app/models/favorite_model.dart';
-import 'package:shop_app/modules/login_model.dart';
+import 'package:shop_app/models/login_model.dart';
 
 abstract class HomeStates {}
 
@@ -18,6 +19,7 @@ class GetCategorySuccessSate extends HomeStates {}
 class GetCategoryErrorSate extends HomeStates {}
 
 class ChangeFavState extends HomeStates {}
+class ChangeCarState extends HomeStates {}
 
 class ChangeFavSuccessState extends HomeStates {
   FavoriteModel model;
@@ -25,11 +27,25 @@ class ChangeFavSuccessState extends HomeStates {
   ChangeFavSuccessState(this.model);
 }
 
+class ChangeCartErrorState extends HomeStates {}
+
+class ChangeCartState extends HomeStates {}
+
+class ChangeCartSuccessState extends HomeStates {
+  CartChangeModel model;
+
+  ChangeCartSuccessState(this.model);
+}
+
 class ChangeFavErrorState extends HomeStates {}
 
 class GetFavSuccessState extends HomeStates {}
 
 class GetFavErrorState extends HomeStates {}
+
+class GetCartSuccessState extends HomeStates {}
+
+class GetCartErrorState extends HomeStates {}
 
 class ChangeThemeMode extends HomeStates {}
 

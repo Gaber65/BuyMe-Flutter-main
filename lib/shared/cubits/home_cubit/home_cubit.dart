@@ -2,17 +2,18 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shop_app/models/cart_model.dart';
 import 'package:shop_app/models/category_model.dart';
 import 'package:shop_app/models/favorite_model.dart';
 import 'package:shop_app/models/get_favorites_model.dart';
 import 'package:shop_app/models/home_data_model.dart';
 import 'package:shop_app/models/search_model.dart';
-import 'package:shop_app/modules/category_screen.dart';
+import 'package:shop_app/modules/categories/category_screen.dart';
 import 'package:shop_app/modules/favorites_screen.dart';
-import 'package:shop_app/modules/login_model.dart';
+import 'package:shop_app/models/login_model.dart';
 import 'package:shop_app/modules/products_screen.dart';
-import 'package:shop_app/modules/settings_screen.dart';
+import 'package:shop_app/modules/setting/settings_screen.dart';
 import 'package:shop_app/shared/cubits/home_cubit/home_states.dart';
 import 'package:shop_app/shared/network/end_points.dart';
 import 'package:shop_app/shared/network/local/cache_helper.dart';
@@ -27,45 +28,36 @@ class HomeCubit extends Cubit<HomeStates> {
 
   List<BottomNavigationBarItem> navItems = [
     BottomNavigationBarItem(
-      icon: Icon(Icons.home_outlined),
+      icon: const Icon(Icons.home_outlined),
       label: 'Home',
       activeIcon: Icon(
         Icons.home,
-        color: orange,
+        color: teal,
       ),
     ),
     BottomNavigationBarItem(
-      icon: Icon(Icons.category_outlined),
+      icon: const Icon(Icons.category_outlined),
       label: 'Category',
       activeIcon: Icon(
         Icons.category,
-        color: orange,
+        color: teal,
       ),
     ),
     BottomNavigationBarItem(
-        icon: Icon(
+        icon: const Icon(
           Icons.favorite_outline,
         ),
         label: 'Favorites',
         activeIcon: Icon(
           Icons.favorite,
-          color: orange,
+          color: teal,
         )),
-    BottomNavigationBarItem(
-      icon: Icon(Icons.settings_outlined),
-      label: 'Settings',
-      activeIcon: Icon(
-        Icons.settings,
-        color: orange,
-      ),
-    ),
   ];
 
   List<Widget> screens = [
     ProductsScreen(),
     CategoryScreen(),
     FavoritesScreen(),
-    SettingsScreen(),
   ];
 
   int currentIndex = 0;
@@ -78,6 +70,7 @@ class HomeCubit extends Cubit<HomeStates> {
   HomeDataModel? homeDataModel = null;
 
   void getHomeData() {
+
     emit(GetHomeDataLoadingSate());
 
     DioHelper.getData(
@@ -112,7 +105,6 @@ class HomeCubit extends Cubit<HomeStates> {
 
   void changeFavorite(int id) {
     emit(ChangeFavState());
-
     DioHelper.postData(
       method: CHANGE_FAV,
       data: {
@@ -146,6 +138,43 @@ class HomeCubit extends Cubit<HomeStates> {
     });
   }
 
+  late CartChangeModel  changeCartModel;
+
+  void changeCart(int id) {
+    emit(ChangeCarState());
+    DioHelper.postData(
+      method: 'carts',
+      data: {
+        'product_id': id,
+      },
+      lang: CacheHelper.getData(key: 'lang') ?? 'en',
+      token: CacheHelper.getData(key: 'token'),
+    ).then((response) {
+      changeCartModel = CartChangeModel.fromJson(response.data);
+      getHomeData();
+      getCart();
+      emit(ChangeCartSuccessState(changeCartModel));
+    }).catchError((error) {
+      print(error.toString()+"sdfffffffffffffffggggg");
+      emit(ChangeCartErrorState());
+    });
+  }
+  late CartModel cartModel;
+
+  void getCart() {
+    DioHelper.getData(
+      method: 'carts',
+      token: CacheHelper.getData(key: 'token'),
+      lang: CacheHelper.getData(key: 'lang') ?? 'en',
+    ).then((response) {
+      cartModel = CartModel.fromJson(response.data);
+      emit(GetCartSuccessState());
+    }).catchError((error) {
+      print('${error}fdgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg');
+      emit(GetCartErrorState());
+    });
+  }
+
   bool isDark = false;
 
   void changeThemeMode(bool modeState) {
@@ -164,7 +193,7 @@ class HomeCubit extends Cubit<HomeStates> {
       profileModel = ProfileModel.fromJson(response.data);
       emit(GetProfileSuccessState());
     }).catchError((error) {
-      print(error.toString());
+      print(error.toString()+'fdgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg');
       emit(GetProfileErrorState());
     });
   }

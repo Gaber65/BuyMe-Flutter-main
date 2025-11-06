@@ -1,12 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shop_app/modules/homePage/home_layout.dart';
 
 import 'package:shop_app/shared/cubits/home_cubit/home_cubit.dart';
 import 'package:shop_app/shared/cubits/home_cubit/home_states.dart';
 import 'package:shop_app/shared/network/local/cache_helper.dart';
 
-import '../layout/home_layout.dart';
 import '../shared/components/components.dart';
 import '../shared/network/styles/colors.dart';
 

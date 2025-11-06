@@ -289,7 +289,7 @@ class SettingsScreen extends StatelessWidget {
                                 onChanged: (state) {
                                   cubit.changeThemeMode(state);
                                 },
-                                activeColor: orange,
+                                activeColor: Colors.orange,
                                 thumbColor:
                                 cubit.isDark ? asmarFate7 : Colors.white,
                               ),
@@ -352,14 +352,14 @@ class SettingsScreen extends StatelessWidget {
                         Text(
                           'Logout',
                           style: TextStyle(
-                            color: orange,
+                            color: Colors.orange,
                             fontSize: 14.0,
                           ),
                         ),
                         Icon(
                           Icons.arrow_forward_ios,
                           size: 18.0,
-                          color: orange,
+                          color: Colors.orange,
                         ),
                       ],
                     ),

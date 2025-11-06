@@ -119,7 +119,7 @@ class SearchScreen extends StatelessWidget {
                         Text(
                           product.price.toString() + ' EGP',
                           style: TextStyle(
-                            color: orange,
+                            color: Colors.orange,
                             fontSize: 18.0,
                           ),
                           maxLines: 1,
